@@ -1,1 +1,96 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Vision 2.0</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080b14;
+color:white;
+min-height:100vh;
+padding:25px;
+}
+.container{max-width:650px;margin:45px auto}
+h1{font-size:36px;margin-bottom:8px}
+h1 span{color:#8b7cff}
+.sub{color:#a4abc0;margin-bottom:30px}
+.panel{
+background:#121827;
+border:1px solid #28334b;
+border-radius:18px;
+padding:22px;
+}
+label{display:block;margin-bottom:12px;font-weight:bold}
+textarea,select{
+width:100%;
+background:#080e1c;
+border:1px solid #34415d;
+border-radius:10px;
+padding:14px;
+color:white;
+font-size:15px;
+margin-bottom:18px;
+}
+textarea{height:120px;resize:vertical}
+button{
+width:100%;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#7865ff;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+button:disabled{opacity:.5}
+#status{color:#b5bde0;margin-top:18px}
+.footer{text-align:center;color:#69738b;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI VISION <span>2.0</span></h1>
+<p class="sub">Imagine it. Generate it. Experience it.</p>
+
+<div class="panel">
+<label for="prompt">Describe your video</label>
+<textarea id="prompt" placeholder="A futuristic city in the year 2050..."></textarea>
+
+<label for="duration">Video duration</label>
+<select id="duration">
+<option value="5">5 seconds</option>
+<option value="10">10 seconds</option>
+</select>
+
+<button id="generate">Generate Video</button>
+<p id="status">Ready to create.</p>
+</div>
+<div class="footer">AI VISION 2.0 • Powered by imagination</div>
+</div>
+
+<script>
+const button=document.getElementById("generate");
+const status=document.getElementById("status");
+
+button.onclick=()=>{
+const prompt=document.getElementById("prompt").value.trim();
+const duration=document.getElementById("duration").value;
+
+if(!prompt){
+status.textContent="Please enter a video description.";
+return;
+}
+
+status.textContent="Prompt ready. Backend connection coming next.";
+console.log({prompt,duration});
+};
+</script>
+</body>
+</html>
+
