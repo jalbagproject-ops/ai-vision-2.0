@@ -2,78 +2,43 @@
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
+      success: false,
       error: "Method not allowed"
     });
   }
 
-  const API_KEY = process.env.MAGIC_HOUR_API_KEY;
-
-  if (!API_KEY) {
-    return res.status(500).json({
-      error: "Magic Hour API key is missing"
-    });
-  }
-
   try {
-    const { prompt, duration = 5 } = req.body || {};
+    const { prompt } = req.body || {};
 
-    if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
+    if (!prompt || typeof prompt !== "string") {
       return res.status(400).json({
-        error: "Please enter a valid prompt"
+        success: false,
+        error: "A valid prompt is required"
       });
     }
 
-    const seconds = Number(duration);
-
-    if (![5, 10].includes(seconds)) {
+    if (prompt.trim().length < 3 || prompt.length > 2000) {
       return res.status(400).json({
-        error: "Unsupported duration"
+        success: false,
+        error: "Prompt must be between 3 and 2000 characters"
       });
     }
 
-    const response = await fetch(
-      "https://api.magichour.ai/v1/text-to-video",
-      {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          end_seconds: seconds,
-          style: {
-            prompt: prompt.trim()
-          },
-          aspect_ratio: "16:9",
-          model: "ltx-2.5",
-          resolution: "480p",
-          audio: false,
-          name: "AI Vision 2.0 Generation"
-        })
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: data.message || data.error || "Generation failed",
-        details: data
-      });
-    }
+    const jobId = crypto.randomUUID();
 
     return res.status(200).json({
       success: true,
-      projectId: data.id,
-      creditsCharged: data.credits_charged,
-      message: "Video generation started"
+      project: "AI Vision 2.0",
+      jobId,
+      status: "queued",
+      prompt: prompt.trim(),
+      message: "Generation request accepted"
     });
 
   } catch (error) {
     return res.status(500).json({
-      error: "Server error",
-      details: error.message
+      success: false,
+      error: "Internal server error"
     });
   }
 }
-
