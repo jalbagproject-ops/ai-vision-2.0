@@ -78,18 +78,43 @@ button:disabled{opacity:.5}
 const button=document.getElementById("generate");
 const status=document.getElementById("status");
 
-button.onclick=()=>{
-const prompt=document.getElementById("prompt").value.trim();
-const duration=document.getElementById("duration").value;
 
-if(!prompt){
-status.textContent="Please enter a video description.";
-return;
-}
+button.onclick = async () => {
+  const prompt = document.getElementById("prompt").value.trim();
 
-status.textContent="Prompt ready. Backend connection coming next.";
-console.log({prompt,duration});
+  if (!prompt) {
+    status.textContent = "Please enter a video description.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Connecting to AI Vision API...";
+
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "API request failed");
+    }
+
+    status.textContent =
+      "Request accepted! Job ID: " + data.jobId;
+
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
 };
+  
 </script>
 </body>
 </html>
