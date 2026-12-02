@@ -1,1 +1,8 @@
-
+{
+  "project": "AI Vision 2.0",
+  "model": "Wan2.1-T2V-1.3B",
+  "task": "text-to-video",
+  "resolution": "480p",
+  "runtime": "cloud-gpu",
+  "status": "planned"
+}
